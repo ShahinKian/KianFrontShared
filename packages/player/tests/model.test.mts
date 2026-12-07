@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {safeMediaUrl,sourceSupported,formatTime,seekPosition,progressPercent,durationOf,safeSeconds,type PlayerSource} from "../model.ts";
+test("reject unsafe and ambiguous source URLs",()=>{for(const u of ["javascript:alert(1)","data:video/mp4,abc","//evil.test/x","/\\evil.test/x"," https://x.test/a","https://u:p@x.test/a","http://example.test/a","https://x.test/a#t=1","/a\nb"])assert.equal(safeMediaUrl(u),false,u);for(const u of ["/media/test.mp4","https://x.test/a?token=abc","http://127.0.0.1:8080/a"])assert.equal(safeMediaUrl(u),true,u)});
+test("native support fails closed for DRM and DASH",()=>{const s:PlayerSource={url:"https://x.test/a",kind:"video",protocol:"file"};assert.equal(sourceSupported(s,()=>""),true);assert.equal(sourceSupported({...s,protected:true},()=>"probably"),false);assert.equal(sourceSupported({...s,protocol:"dash"},()=>"probably"),false);assert.equal(sourceSupported({...s,protocol:"hls"},()=>""),false);assert.equal(sourceSupported({...s,protocol:"hls"},()=>"maybe"),true)});
+test("bounded seek and progress",()=>{assert.equal(seekPosition(500,100),100);assert.equal(seekPosition(-1,100),0);assert.equal(seekPosition(5,null),null);assert.equal(progressPercent(120,100),100);assert.equal(progressPercent(3,null),0);assert.equal(durationOf(Infinity),null);assert.equal(safeSeconds(NaN),0)});
+test("format time",()=>{assert.equal(formatTime(65),"1:05");assert.equal(formatTime(3661),"1:01:01");assert.equal(formatTime(-1),"0:00")});
