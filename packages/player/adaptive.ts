@@ -26,7 +26,7 @@ type ShakaText={id:number;language:string;label?:string|null;active:boolean};
 type Network={registerRequestFilter:(fn:(type:number,request:{uris:string[];headers:Record<string,string>})=>void)=>void};
 type ShakaInstance={attach:(el:HTMLMediaElement)=>Promise<void>;load:(url:string)=>Promise<void>;destroy:()=>Promise<void>;configure:(config:unknown)=>boolean;getVariantTracks:()=>Variant[];getTextTracks:()=>ShakaText[];selectTextTrack:(track:ShakaText)=>void;setTextTrackVisibility:(visible:boolean)=>void;isTextTrackVisible:()=>boolean;selectAudioLanguage:(language:string)=>void;getNetworkingEngine:()=>Network|null;selectVariantTrack:(track:Variant,clearBuffer?:boolean)=>void;addEventListener:(name:string,handler:EventListener)=>void};
 type ShakaModule={polyfill:{installAll:()=>void};net:{NetworkingEngine:{RequestType:{LICENSE:number}}};Player:{new():ShakaInstance;isBrowserSupported:()=>boolean}};
-async function attachDash({element,source,signal,onFatal,onQuality}:EngineContext){
+async function attachDash({element,source,signal,onFatal,onQuality,onAudio,onText}:EngineContext){
  const imported=await import("shaka-player/dist/shaka-player.compiled.js");const shaka=(imported.default??imported) as unknown as ShakaModule;if(signal.aborted)throw aborted();shaka.polyfill.installAll();if(!shaka.Player.isBrowserSupported())throw Error("DASH unavailable");
  const player=new shaka.Player();let disposed=false,selected="auto";
  const stop=()=>{if(disposed)return;disposed=true;signal.removeEventListener("abort",stop);onQuality?.(null);onAudio?.(null);onText?.(null);void player.destroy().catch(()=>{})};
