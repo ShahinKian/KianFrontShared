@@ -1,0 +1,1 @@
+export function attachmentOwners<T extends object>(){const owners=new WeakMap<T,object>();return {claim(element:T){const owner={};owners.set(element,owner);return ()=>{if(owners.get(element)!==owner)return false;owners.delete(element);return true}}}}
