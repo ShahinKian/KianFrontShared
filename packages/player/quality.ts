@@ -1,0 +1,1 @@
+export function qualityLabel(height:number,bitrate:number){const h=Number.isFinite(height)&&height>0?Math.round(height)+"p":"";const b=Number.isFinite(bitrate)&&bitrate>0?Math.round(bitrate/1000)+" kbps":"";return [h,b].filter(Boolean).join(" · ")||"کیفیت رسانه"}

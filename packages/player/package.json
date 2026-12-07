@@ -1,6 +1,6 @@
 {
   "name": "@kian/player",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "exports": {
     ".": "./index.ts",
@@ -20,5 +20,9 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@types/node": "22.15.3"
+  },
+  "dependencies": {
+    "hls.js": "1.7.4",
+    "shaka-player": "5.3.7"
   }
 }
