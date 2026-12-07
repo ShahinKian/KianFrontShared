@@ -1,5 +1,5 @@
 import {safeMediaUrl,sourceSupported,type PlayerSource} from "./model";
-export type EngineContext={element:HTMLMediaElement;source:PlayerSource;signal:AbortSignal;onFatal?:(message:string)=>void;onQuality?:(quality:QualityControl|null)=>void};
+export type EngineContext={element:HTMLMediaElement;source:PlayerSource;signal:AbortSignal;onFatal?:(message:string)=>void;onQuality?:(quality:QualityControl|null)=>void;onAudio?:(control:QualityControl|null)=>void;onText?:(control:QualityControl|null)=>void};
 export type QualityOption={id:string;label:string};
 export type QualityControl={options:QualityOption[];selected:string;select:(id:string)=>void};
 export interface PlaybackEngine { readonly name:string; supports(element:HTMLMediaElement,source:PlayerSource):boolean; attach(context:EngineContext):Promise<()=>void> }

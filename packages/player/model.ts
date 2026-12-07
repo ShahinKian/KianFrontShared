@@ -1,6 +1,7 @@
+import type {DrmConfig} from "./drm";
 export type MediaKind="audio"|"video";
 export type Protocol="file"|"hls"|"dash";
-export type PlayerSource={url:string;kind:MediaKind;protocol:Protocol;poster?:string;mimeType?:string;live?:boolean;protected?:boolean};
+export type PlayerSource={url:string;kind:MediaKind;protocol:Protocol;poster?:string;mimeType?:string;live?:boolean;protected?:boolean;drm?:DrmConfig};
 export type Track={url:string;language:string;label:string;kind?:"subtitles"|"captions";default?:boolean};
 export type PlayerState={phase:"idle"|"loading"|"ready"|"playing"|"paused"|"buffering"|"ended"|"error";position:number;duration:number|null;volume:number;muted:boolean;rate:number;error:string|null};
 export type Progress={position:number;duration:number|null;ended:boolean};
