@@ -1,5 +1,13 @@
 import type {ComponentPropsWithoutRef,ReactNode} from "react";
-export function Button({className="",type="button",...props}:ComponentPropsWithoutRef<"button">){return <button type={type} className={"k-button "+className} {...props}/>}
+import {buttonClasses,safePercent,type ButtonVariant,type Size,type Tone} from "./variants";
+export type ButtonProps=ComponentPropsWithoutRef<"button">&{variant?:ButtonVariant;size?:Size;pending?:boolean};
+export function Button({className="",type="button",variant="default",size="md",pending=false,disabled,children,...props}:ButtonProps){return <button {...props} type={type} className={buttonClasses(variant,size,className)} disabled={disabled||pending} aria-busy={pending||props["aria-busy"]}>{pending&&<span className="k-spinner" aria-hidden="true"/>}{children}</button>}
 export function Card({className="",...props}:ComponentPropsWithoutRef<"div">){return <div className={"k-card "+className} {...props}/>}
-export function EmptyState({title,description}:{title:string;description?:string}){return <div className="k-empty" role="status"><strong>{title}</strong>{description&&<p>{description}</p>}</div>}
-export function Field({label,id,error,children}:{label:string;id:string;error?:string;children:ReactNode}){return <div className="k-field"><label htmlFor={id}>{label}</label>{children}{error&&<p id={id+"-error"} role="alert">{error}</p>}</div>}
+export function EmptyState({title,description,icon,action}:{title:string;description?:string;icon?:ReactNode;action?:ReactNode}){return <div className="k-empty" role="status">{icon&&<span className="k-empty-icon" aria-hidden="true">{icon}</span>}<strong>{title}</strong>{description&&<p>{description}</p>}{action&&<div>{action}</div>}</div>}
+export function Field({label,id,error,hint,children}:{label:string;id:string;error?:string;hint?:string;children:ReactNode}){return <div className="k-field"><label htmlFor={id}>{label}</label>{children}{hint&&<small id={id+"-hint"}>{hint}</small>}{error&&<p id={id+"-error"} role="alert">{error}</p>}</div>}
+export function Status({tone="neutral",children}:{tone?:Tone;children:ReactNode}){return <span className={"k-status k-status--"+tone}>{children}</span>}
+export function Notice({tone="neutral",title,children}:{tone?:Tone;title?:string;children:ReactNode}){return <div className={"k-notice k-notice--"+tone} role={tone==="danger"?"alert":"status"}>{title&&<strong>{title}</strong>}<div>{children}</div></div>}
+export function ProgressBar({value,max=100,label}:{value:number;max?:number;label:string}){return <progress className="k-progress" aria-label={label} max={100} value={safePercent(value,max)}/>}
+export function Skeleton({className="",...props}:ComponentPropsWithoutRef<"div">){return <div {...props} className={"k-skeleton "+className} aria-hidden="true"/>}
+export function TableRegion({label,children}:{label:string;children:ReactNode}){return <div className="k-table-region" role="region" aria-label={label} tabIndex={0}>{children}</div>}
+export function SectionHeading({title,description,action}:{title:string;description?:string;action?:ReactNode}){return <div className="k-section-heading"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{action&&<div>{action}</div>}</div>}
