@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {shortcut,bufferedUntil} from "../controls.ts";
+test("keyboard commands are scoped and do not hijack inputs",()=>{assert.equal(shortcut("ArrowRight",false,false),"forward");assert.equal(shortcut(" ",false,true),null);assert.equal(shortcut("k",true,false),null);assert.equal(shortcut("f",false,false),"fullscreen");assert.equal(shortcut("Tab",false,false),null)});
+test("buffer indicator uses current contiguous range and clamps",()=>{const r={length:2,start:(i:number)=>[0,50][i],end:(i:number)=>[20,120][i]};assert.equal(bufferedUntil(10,r,100),20);assert.equal(bufferedUntil(30,r,100),0);assert.equal(bufferedUntil(60,r,100),100);assert.equal(bufferedUntil(10,r,null),0)});
